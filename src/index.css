@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-dark-bg text-neutral-100;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-accent-500 bg-opacity-30 text-white;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-600;
+  }
+
+  /* Input autofill dark theme */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #161D3A inset;
+    -webkit-text-fill-color: #F1F3F7;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer components {
+  /* Glass effect */
+  .glass {
+    @apply bg-dark-card bg-opacity-50 backdrop-blur-md;
+  }
+
+  /* Glow effect */
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(0, 184, 255, 0.15);
+  }
+
+  /* Price change animations */
+  @keyframes priceUp {
+    0% { background-color: rgba(0, 200, 150, 0.2); }
+    100% { background-color: transparent; }
+  }
+
+  @keyframes priceDown {
+    0% { background-color: rgba(255, 73, 118, 0.2); }
+    100% { background-color: transparent; }
+  }
+
+  .price-up {
+    animation: priceUp 0.5s ease-out;
+  }
+
+  .price-down {
+    animation: priceDown 0.5s ease-out;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-accent-500/10 hover:border-accent-500/30;
+  }
+
+  /* Button glow */
+  .btn-glow {
+    @apply shadow-lg shadow-accent-500/30 hover:shadow-accent-500/50;
+  }
+
+  /* Monospace numbers */
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+
+  /* Table hover row */
+  .table-row-hover {
+    @apply transition-colors duration-150 hover:bg-dark-hover;
+  }
+
+  /* Blinking dot */
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .dot-blink {
+    animation: blink 2s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Text shadow for better readability */
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Backdrop blur variants */
+  .backdrop-blur-xs {
+    backdrop-filter: blur(2px);
+  }
+
+  /* Grid patterns */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(rgba(30, 42, 74, 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 42, 74, 0.5) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
